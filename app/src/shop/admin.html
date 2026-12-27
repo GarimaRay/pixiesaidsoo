@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Pixie's orders</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Fredoka:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light;--pink:#ffc4de;--hot:#ff5ca8;--blue:#bdeaff;--ink:#1b1030;--star:#fff2a0;--line:#d9cdf0}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:#fff7fb;color:var(--ink);font:500 16px/1.45 Fredoka,"Trebuchet MS",sans-serif}
+h1,h2{font:400 26px/1.1 "Bagel Fat One",Fredoka,sans-serif;margin:0}p{margin:0}
+header{background:var(--pink);border-bottom:4px solid var(--ink);position:sticky;top:0;z-index:5}
+.bar{max-width:1180px;margin:auto;padding:12px 18px;display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}.bar h1{margin-right:auto}
+main{max-width:1180px;margin:auto;padding:22px 18px 60px}
+button,.b{min-height:44px;border:3px solid var(--ink);border-radius:99px;background:#fff;color:var(--ink);font:600 15px/1.2 Fredoka,sans-serif;padding:8px 18px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+button[aria-pressed=true]{background:var(--ink);color:#fff}.go{background:var(--star)}
+:focus-visible{outline:4px solid #7b5cff;outline-offset:3px}
+input,select{min-height:46px;border:3px solid var(--ink);border-radius:14px;padding:8px 12px;font:500 16px Fredoka,sans-serif;background:#fff;color:var(--ink)}
+.gate{max-width:420px;margin:10vh auto;background:#fff;border:4px solid var(--ink);border-radius:26px;padding:26px;display:grid;gap:14px}.gate input{width:100%}.gate label{display:grid;gap:5px;font-weight:600}
+.bad{color:#b3003c;font-weight:600}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+#cols{display:grid;grid-template-columns:330px minmax(0,1fr);gap:22px;align-items:start;margin-top:18px}
+#list{display:grid;gap:10px}
+.o{width:100%;min-height:0;border-radius:18px;text-align:left;display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:12px 16px;font-weight:500}
+.o b{font-weight:600;font-size:17px}.o span:nth-child(even){text-align:right}
+.o[aria-pressed=true]{background:var(--blue);color:var(--ink)}
+.s{font-weight:600}.s.new{background:var(--hot);border-radius:99px;padding:1px 10px;justify-self:end}
+#one{background:#fff;border:4px solid var(--ink);border-radius:24px;padding:22px;display:grid;gap:18px}
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 18px;margin:0}dt{font-weight:600}dd{margin:0;overflow-wrap:anywhere;white-space:pre-line}
+.wall{width:100%;max-width:620px;display:block;border:3px solid var(--ink);border-radius:12px}
+.it{display:grid;grid-template-columns:84px minmax(0,1fr) auto;gap:14px;align-items:center;padding:10px 0;border-top:2px solid var(--line)}
+.it img{display:block;width:84px;height:104px;object-fit:contain;background:#f3ecfb;border-radius:8px}.it small{display:block;font-size:15px}
+.it .d{width:84px;height:104px;display:grid;place-content:center;text-align:center;background:var(--star);border-radius:8px;font-size:14px;font-weight:600}
+.tw{overflow-x:auto;margin-top:18px}table{border-collapse:collapse;width:100%;min-width:720px;background:#fff}th,td{text-align:left;padding:10px 12px;border-bottom:2px solid var(--line);font-variant-numeric:tabular-nums}th{font-weight:600}
+a{color:inherit}
+#back{display:none}
+@media(max-width:820px){#cols{grid-template-columns:minmax(0,1fr)}.open #list,.open #filt{display:none}#cols:not(.open) #one{display:none}#back{display:inline-flex;justify-self:start}.it{grid-template-columns:64px minmax(0,1fr)}.it img,.it .d{width:64px;height:84px}.it>:last-child{grid-column:2}}
+</style></head><body>
+<header><div class="bar"><h1>Pixie's orders</h1><div class="row" id="nav" hidden><button id="t1" aria-pressed="true">Orders</button><button id="t2" aria-pressed="false">People</button><a class="b" href="/">Open shop</a><button id="out">Log out</button></div></div></header>
+<main id="m">
+<form class="gate" id="gate" hidden><h2 id="gt"></h2><p id="gp"></p><label id="gm">Email<input type="email" id="em" maxlength="120" autocomplete="username"></label><label id="gl">Password<input type="password" id="pw" maxlength="100"></label><p class="bad" id="ge" role="alert"></p><button class="go" id="gb"></button></form>
+<div id="orders" hidden><p id="sum" role="status"></p><div id="cols"><div style="display:grid;gap:12px"><div id="filt"><select id="fs" aria-label="Show orders"></select></div><div id="list"></div></div><div id="one"></div></div></div>
+<div id="people" hidden><p id="gs"></p><p id="np" role="status" style="font-weight:600"></p><div class="tw"><table><thead><tr><th>Name</th><th>Phone</th><th>Joined</th><th>Last came</th><th>Visits</th><th>Orders</th><th></th></tr></thead><tbody id="tb"></tbody></table></div></div>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i);
+/* customers type names, notes and addresses, so everything goes in as text, never as HTML */
+const el=(t,p={},...k)=>{const e=document.createElement(t);for(const[a,v]of Object.entries(p))a in e&&a!=='list'?e[a]=v:e.setAttribute(a,v);e.append(...k.filter(x=>x!=null));return e};
+const code=new URLSearchParams(location.hash.slice(1)).get('setup');
+const ask=async(p,data)=>{let r,j={};try{r=await fetch('/api/admin/'+p,data?{method:'POST',headers:{'x-pixie':'1','content-type':'application/json'},body:JSON.stringify(data)}:{});j=await r.json()}catch{throw new Error('No connection. Try again.')}if(!r.ok){if(r.status===401&&p!=='login')start();throw new Error(j.error||'Something went wrong.')}return j};
+const when=t=>t?new Date(t).toLocaleString('en-GB',{timeZone:'Asia/Kathmandu',day:'numeric',month:'short',hour:'numeric',minute:'2-digit',hour12:true}):'';
+const ST={new:'New',contacted:'Contacted',printing:'Printing',delivered:'Delivered',cancelled:'Cancelled'};
+let O=[],cur=null,timer,setup=false;
+$('fs').append(el('option',{value:''},'All orders'),...Object.entries(ST).map(([k,v])=>el('option',{value:k},v)));
+const start=async()=>{clearInterval(timer);$('orders').hidden=$('people').hidden=$('nav').hidden=true;$('gate').hidden=true;let s;try{s=await ask('state')}catch(e){$('gate').hidden=false;$('gt').textContent='Not ready';$('gp').textContent=e.message;$('gm').hidden=$('gl').hidden=$('gb').hidden=true;return}
+ if(s.in){$('nav').hidden=false;tab(1);timer=setInterval(()=>{if(!document.hidden&&!$('orders').hidden)load(true)},60000);return}
+ setup=!s.ready&&!!code;$('gate').hidden=false;$('gm').hidden=$('gl').hidden=$('gb').hidden=!s.ready&&!code;$('gt').textContent=setup?'Make your admin login':'Hi, Pixie';$('gp').textContent=setup?'Use your email and a password of at least 8 characters. Only you will use this.':s.ready?'Log in to see your orders.':'Open the full setup link you were given to make your login.';$('gb').textContent=setup?'Save and open':'Log in';$('pw').autocomplete=setup?'new-password':'current-password';if(!$('gl').hidden)$('em').focus()};
+$('gate').onsubmit=async e=>{e.preventDefault();$('ge').textContent='';$('gb').disabled=true;try{await ask(setup?'setup':'login',{email:$('em').value,password:$('pw').value,code});$('pw').value='';if(location.hash)history.replaceState(null,'','/admin');await start()}catch(x){$('ge').textContent=x.message}$('gb').disabled=false};
+$('out').onclick=async()=>{try{await ask('logout',{})}catch{}start()};
+const tab=n=>{$('t1').setAttribute('aria-pressed',n===1);$('t2').setAttribute('aria-pressed',n===2);$('orders').hidden=n!==1;$('people').hidden=n!==2;n===1?load():people()};
+$('t1').onclick=()=>tab(1);$('t2').onclick=()=>tab(2);
+const load=async quiet=>{try{const n=(await ask('orders')).orders;if(quiet&&JSON.stringify(n)===JSON.stringify(O))return;O=n;list();if(!quiet||!cur)one()}catch(e){$('sum').textContent=e.message}};
+const list=()=>{const f=$('fs').value,L=O.filter(o=>!f||o.status===f),nw=O.filter(o=>o.status==='new').length;document.title=(nw?`(${nw}) `:'')+"Pixie's orders";$('sum').textContent=O.length?`${nw} new, ${O.length} in all.`:'No orders yet. They show up here as soon as someone places one.';
+ $('list').replaceChildren(...L.map(o=>el('button',{className:'o',ariaPressed:String(o.id===cur),onclick:()=>{cur=o.id;list();one();$('cols').classList.add('open');scrollTo(0,0)}},el('b',{},`#${o.id} ${o.name}`),el('span',{},'Rs '+o.total),el('span',{},when(o.created_at)),el('span',{className:'s '+o.status},ST[o.status]))))};
+$('fs').onchange=list;
+const pic=(id,save)=>'/api/admin/photo/'+id+(save?'?save':'');
+const one=()=>{const o=O.find(x=>x.id===cur)||(innerWidth>820?O[0]:null);$('one').hidden=!o;if(!o)return;if(cur!==o.id){cur=o.id;list()}
+ const s=el('select',{ariaLabel:'Order status'},...Object.entries(ST).map(([k,v])=>el('option',{value:k,selected:k===o.status},v))),m=el('span',{role:'status'});
+ s.onchange=async()=>{try{await ask('status',{id:o.id,status:s.value});o.status=s.value;m.textContent='Saved';list()}catch(e){m.textContent=e.message;s.value=o.status}};
+ const items=o.lines.map(l=>{const own=l.photo,st=l.kind==='sticker'||l.kind==='ownsticker',z=/^A\d$/.test(l.size)?l.size:st?l.size:l.size.replace('x',' x ')+' cm';
+  return el('div',{className:'it'},own?el('a',{href:pic(own),target:'_blank'},el('img',{src:pic(own),alt:'Customer picture',loading:'lazy'})):l.key?el('img',{src:`/img/${l.kind==='sticker'?'s-'+l.key+'.png':l.key+'.jpg'}`,alt:'',loading:'lazy'}):el('div',{className:'d'},'Design it'),
+   el('div',{},el('b',{style:'font-weight:600'},`${l.n} x ${l.title}`),el('small',{},`${z} ${st?'sticker':'poster'}${l.sideways?', sideways':''}${l.help?', wants design help':''}`),el('small',{},`Rs ${l.n*l.each}`)),own?el('a',{className:'b',href:pic(own,1)},'Download'):el('span'))});
+ $('one').replaceChildren(el('button',{id:'back',onclick:()=>$('cols').classList.remove('open')},'All orders'),el('div',{className:'row'},el('h2',{style:'margin-right:auto'},`#${o.id} ${o.name}`),m,s),
+  el('div',{className:'row'},el('a',{className:'b go',href:'tel:+977'+o.phone},'Call '+o.phone),el('a',{className:'b',href:'https://wa.me/977'+o.phone,target:'_blank',rel:'noopener noreferrer'},'WhatsApp')),
+  el('dl',{},el('dt',{},'Address'),el('dd',{},`${o.address}, ${o.area}`),el('dt',{},'Ordered'),el('dd',{},when(o.created_at)),el('dt',{},'Total'),el('dd',{},'Rs '+o.total),el('dt',{},'Note'),el('dd',{},o.note||'None')),
+  o.wall.photo?el('div',{},el('p',{style:'font-weight:600;margin-bottom:8px'},`Their wall (${o.wall.layout})`),el('a',{href:pic(o.wall.photo),target:'_blank'},el('img',{className:'wall',src:pic(o.wall.photo),alt:'The wall they planned'}))):'',
+  el('div',{},...items))};
+const people=async()=>{try{const j=await ask('people');$('gs').textContent=`${j.people.length} signed up. ${j.guests.day} visits without logging in since yesterday, ${j.guests.week} this week.`;
+ $('tb').replaceChildren(...j.people.map(p=>el('tr',{},el('td',{},p.name),el('td',{},el('a',{href:'tel:+977'+p.phone},p.phone)),el('td',{},when(p.created_at)),el('td',{},when(p.last)),el('td',{},String(p.visits)),el('td',{},String(p.orders)),el('td',{},el('button',{onclick:async()=>{try{const r=await ask('new-password',{id:p.id});$('np').textContent=`New password for ${p.name}: ${r.password} (send it to them now, it is shown once)`}catch(e){$('np').textContent=e.message}}},'New password')))))}catch(e){$('gs').textContent=e.message}};
+start();
+}
+</script></body></html>
