@@ -352,7 +352,7 @@ footer small{font-size:14px;color:#d9cdf0}
 #arfoot{display:flex;align-items:center;gap:12px;justify-content:space-between}#arpr{font-weight:600;line-height:1.25}#arfoot .btn{min-height:48px;padding:6px 18px;box-shadow:none;flex:none}
 #ar.xr,#ar.xr #arst{background:transparent}#ar.xr video,#ar.xr #arph,#ar.xr #arp,#ar.xr #ardist{display:none}
 #aridot{position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px;border:4px solid #fff;border-radius:50%;background:var(--hot);box-shadow:0 0 0 3px var(--ink);z-index:2;pointer-events:none}#aridot::before{content:'';position:absolute;left:-70px;right:-70px;top:8px;border-top:3px dashed #fff}
-#aram{position:absolute;left:12px;right:12px;bottom:14px;z-index:3;display:flex;gap:10px;justify-content:center;align-items:center}#aram .btn{min-height:50px;padding:6px 22px}#aram .pill,#arre{background:#fff;min-height:44px;padding:4px 14px}
+#aram{position:absolute;left:12px;right:12px;bottom:14px;z-index:3;display:flex;gap:10px;flex-wrap:wrap;justify-content:center;align-items:center}#aram .btn{min-height:50px;padding:6px 18px}#aram .pill,#arre{background:#fff;min-height:44px;padding:4px 14px}
 #arre{position:absolute;left:12px;bottom:12px;z-index:3}#ar.xr #aram,#ar.xr #arre{display:none}
 #armd .pill{flex:1;max-width:220px;min-height:40px}
 #arls.sets button{width:86px;font:600 13px/1.1 Fredoka,sans-serif;color:var(--ink);padding:4px 2px 3px;display:grid;justify-items:center;align-content:space-between}#arls.sets svg{height:32px;width:74px;fill:var(--vio)}
@@ -455,8 +455,8 @@ footer small{font-size:14px;color:#d9cdf0}
 </div>
 
 <div id="ar" hidden role="dialog" aria-modal="true" aria-label="See the poster on your wall">
-<div id="arst"><video id="arv" playsinline muted autoplay hidden></video><img id="arph" alt="" hidden><div id="arp" hidden></div><i id="aridot" hidden></i><div id="aram" hidden><button class="btn" id="arset1">Set</button><button class="pill" id="arskip">I can't see the floor</button></div><button class="pill" id="arre" hidden>Measure again</button><p id="arm" role="status"></p><button id="arx" aria-label="Close"><svg viewBox="0 0 14 14" fill="none" stroke="#1b1030" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12"/></svg></button>
-<div id="argo"><div><h2>Try it on your wall</h2><p id="arnote"></p><button class="btn" id="arreal" hidden>Stick it to my wall in AR</button><button class="btn" id="arcam">Open my camera</button><label class="btn w">Use a photo of my wall<input type="file" id="arfile" accept="image/*"></label></div></div></div>
+<div id="arst"><video id="arv" playsinline muted autoplay hidden></video><img id="arph" alt="" hidden><div id="arp" hidden></div><i id="aridot" hidden></i><div id="aram" hidden><button class="btn" id="arset1">I'm standing</button><button class="btn" id="arset2">I'm sitting</button><button class="pill" id="arskip">I can't see the ceiling</button></div><button class="pill" id="arre" hidden>Measure again</button><p id="arm" role="status"></p><button id="arx" aria-label="Close"><svg viewBox="0 0 14 14" fill="none" stroke="#1b1030" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12"/></svg></button>
+<div id="argo"><div><h2>Try it on your wall</h2><p id="arnote"></p><button class="btn" id="arreal" hidden>See the exact size in AR</button><button class="btn" id="arcam">Quick look with my camera</button><label class="btn w">Use a photo of my wall<input type="file" id="arfile" accept="image/*"></label></div></div></div>
 <div id="arpan"><div class="row" id="armd" role="group" aria-label="What to try"><button class="pill">One poster</button><button class="pill">Whole layout</button></div><div id="arls" role="group" aria-label="Poster to try"></div>
 <div class="row" id="arsz" role="group" aria-label="Poster size"></div>
 <div class="row" id="arss" role="group" aria-label="Sizes in this layout" hidden></div>
@@ -773,18 +773,18 @@ for(const i of['arw','arh'])$(i).onkeydown=e=>{if(e.key==='Enter')$('arset').cli
 
 const stopCam=()=>{removeEventListener('deviceorientation',turn);tilt=A=wall=null;setStep('');cam?.getTracks().forEach(t=>t.stop());cam=null;vid.srcObject=null;vid.hidden=true};
 const menu=t=>{run++;mode='';stopCam();cal=false;pic.hidden=P.hidden=$('ardist').hidden=true;$('argo').hidden=false;$('arreal').hidden=!(quick||xrOK);$('arcam').classList.toggle('w',quick||xrOK);say(t||'');
- $('arnote').textContent=quick?'AR shows the true size: pick a size, point at your wall and drag the poster onto it. The camera is a close guess, and lets you switch sizes while you look.':xrOK?'See the poster at its real size and switch sizes while you look.':phone()?'Point your phone at the wall and switch sizes while you look.':'This works best on your phone. Here you can use a photo of your wall.'};
+ $('arnote').textContent=quick?'AR measures your room and shows the exact size. Pick a size, open AR, then drag the poster onto your wall. The quick look is only close, but you can switch sizes while you look.':xrOK?'See the poster at its real size and switch sizes while you look.':phone()?'Point your phone at the wall and switch sizes while you look.':'This works best on your phone. Here you can use a photo of your wall.'};
 const live=t=>{rot=0;$('argo').hidden=true;P.hidden=$('ardist').hidden=false;at=[.5,.6];$('arcal').textContent='Match A4';say(t);draw()};
 const HOW='Stand 2 big steps (1.5 m) from the wall and drag the poster onto it. Walk closer and it grows.',HOWP='Drag the poster into place. Pinch or slide until the size looks right for your wall.',BLIND='The phone needs something to hold on to. Keep a corner, a switch or a picture in view too.';
 $('arcam').onclick=async()=>{const me=++run;if(!navigator.mediaDevices?.getUserMedia)return say('This browser has no camera for websites. Open the shop in Chrome or Safari, or use a photo of your wall.');
  say('Allow the camera and motion when your phone asks. Motion tells how far your wall is.');
  const ask=window.DeviceOrientationEvent?.requestPermission?.().catch(()=>0);addEventListener('deviceorientation',turn);
  try{await ask;const s=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080}}});if(me!==run||ar.hidden)return s.getTracks().forEach(t=>t.stop());
-  cam=s;vid.srcObject=s;vid.hidden=false;pic.hidden=true;mode='cam';await vid.play().catch(()=>{});for(let i=0;i<12&&!tilt&&me===run;i++)await new Promise(r=>setTimeout(r,80));if(me!==run)return;live(HOW);if(tilt){A=null;redo(AIM);watch(me)}else chase(me)}
+  cam=s;vid.srcObject=s;vid.hidden=false;pic.hidden=true;mode='cam';await vid.play().catch(()=>{});for(let i=0;i<12&&!tilt&&me===run;i++)await new Promise(r=>setTimeout(r,80));if(me!==run)return;live(HOW);if(tilt){A=null;redo();watch(me)}else chase(me)}
  catch(e){if(me===run)say(e.name==='NotAllowedError'?'The camera is blocked. Allow it for this site in your browser settings, or use a photo of your wall.':'The camera did not start. If you are inside Instagram, open the shop in Chrome or Safari, or use a photo of your wall.')}};
 $('arfile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const me=++run,u=URL.createObjectURL(f);try{pic.src=u;await pic.decode();if(me!==run||ar.hidden)return;stopCam();pic.hidden=false;mode='photo';live(HOWP)}catch{say('That photo could not be opened. Use a JPG or PNG picture.')}finally{URL.revokeObjectURL(u)}};
 $('ard').oninput=e=>{dist=+e.target.value;stale=true;draw()};
-$('arcal').onclick=()=>{cal=!cal;$('arcal').textContent=cal?'Done':'Match A4';say(cal?'Tape an A4 paper to the wall. Pinch or slide until the pink outline is the same size as the paper, then press Done.':mode==='cam'?'The size is exact now. '+WALK:'The size is set.');draw()};
+$('arcal').onclick=()=>{cal=!cal;$('arcal').textContent=cal?'Done':'Match A4';say(cal?'Tape an A4 paper to the wall. Pinch or slide until the pink outline is the same size as the paper, then press Done.':mode==='cam'?'The size is exact now. '+WALK.split(' If')[0]:'The size is set.');draw()};
 /* follows the wall in the live camera: finds small details in the picture, sees where they went in the next one,
    and works out how the whole wall moved, turned and grew. Pictures are read on the phone and never kept */
 const follow=()=>{const R=5,LV=4;let W=0,H=0,prev=null,pts=[],age=0,last=[1,0,0,0];
@@ -852,8 +852,8 @@ let tilt=null;const turn=e=>{if(e.beta===null||e.beta===undefined)return;const r
  m=[[A*C-a1*b1*c1,-B*a1,A*c1+C*a1*b1],[C*a1+A*b1*c1,A*B,a1*c1-A*C*b1],[-B*c1,b1,B*C]],o=(screen.orientation?.angle??window.orientation??0)*r,p=Math.cos(o),q=Math.sin(o);
  /* rows east, north, up; columns the picture's right, up and ahead */
  tilt=m.map(v=>[v[0]*p-v[1]*q,v[0]*q+v[1]*p,-v[2]])};
-/* cm. A room's height is a safer guess than how high the phone is held: people sit, stand or lie down */
-const ROOM=275,HOLD=140;let held=HOLD,down=0;
+/* cm. The ceiling line is almost never hidden; furniture often covers the floor line. So: the ceiling, and whether the person stands or sits */
+const ROOM=275,STAND=140,SIT=105;let held=STAND;
 let step='',wall=null,A=null,uv=[0,0],stale=true;
 const toWall=()=>{const[n,m]=wall;return[[m,-n,0],[0,0,1],[n,m,0]].map(q=>[0,1,2].map(j=>q[0]*tilt[0][j]+q[1]*tilt[1][j]+q[2]*tilt[2][j]))};
 const focal=()=>ppc()*dist;
@@ -861,16 +861,16 @@ const focal=()=>ppc()*dist;
 const spot=(x,y)=>{const f=focal(),v=apply(A,[(x-stage.clientWidth/2)/f,(stage.clientHeight/2-y)/f,1]);return v[2]>.15?[v[0]/v[2],v[1]/v[2]]:null};
 /* how steeply the phone points up (below 0: down) */
 const slope=()=>tilt?tilt[2][2]/Math.max(.05,Math.hypot(tilt[0][2],tilt[1][2])):0;
-/* distance from the angles to the floor line and the ceiling line. Either one alone still gives a rougher answer */
-const aimed=(up=slope())=>{const d=up>.05?down?ROOM/(up+down):(ROOM-HOLD)/up:0;return d?Math.max(50,Math.min(900,d)):0};
-const setStep=t=>{step=t;const aim=t==='aim'||t==='top';$('aridot').hidden=$('aram').hidden=!aim;$('arskip').textContent=t==='top'?'I can\'t see the ceiling':'I can\'t see the floor';if(aim)$('arset1').textContent=t==='aim'?'Set floor':'Set';$('arre').hidden=t!=='on';P.hidden=$('ardist').hidden=aim||!mode};
-const AIM='1 of 2: tilt down. Put the dot where your wall meets the floor, then press Set floor.',TOP='2 of 2: tilt up. Put the dot where the same wall meets the ceiling, then press Set.',PLACE='Now point at your wall and tap where the poster should go.',WALK='Walk back and it gets smaller. Walk closer and it grows.';
+/* distance from how steeply the dot points at the ceiling line (or, as a fallback, the floor line), with the phone h cm up */
+const aimed=h=>{const v=slope(),d=step==='top'?v>.05?(ROOM-h)/v:0:v<-.08?-h/v:0;return d?Math.max(50,Math.min(900,d)):0};
+const setStep=t=>{step=t;const aim=t==='aim'||t==='top';$('aridot').hidden=$('aram').hidden=!aim;$('arskip').textContent=t==='top'?'I can\'t see the ceiling':'I can\'t see the floor';$('arre').hidden=t!=='on';P.hidden=$('ardist').hidden=aim||!mode};
+const AIM='Tilt down. Put the dot where the wall meets the floor, then tap how you are.',TOP='Tilt up. Put the dot where your wall meets the real ceiling, above any beam. Then tap how you are.',PLACE='Now point at your wall and tap where the poster should go.',WALK='Walk back and it gets smaller. Walk closer and it grows. If the size looks off, move the slider.';
 const faceWall=d=>{const h=Math.hypot(tilt[0][2],tilt[1][2])||1;wall=[tilt[0][2]/h,tilt[1][2]/h];dist=d;A=toWall();setStep('place');say(PLACE)};
-const top2=()=>{setStep('top');say(TOP)},redo=t=>{cal=false;$('arcal').textContent='Match A4';down=0;held=HOLD;setStep('aim');say(t)};
-$('arset1').onclick=()=>{const v=slope();if(step==='aim'){if(v>-.08)return say('Tilt your phone further down, to where the wall meets the floor.');down=-v;return top2()}
- const d=aimed(v);if(!d)return say('Tilt your phone further up, to where the wall meets the ceiling.');if(down){held=d*down;if(held<35||held>215)return redo('That does not add up. Aim at the very bottom of the wall first, then at its very top.')}faceWall(d)};
-$('arskip').onclick=()=>{if(!tilt)return;if(step==='aim'){down=0;return top2()}if(down)return faceWall(Math.max(50,Math.min(900,HOLD/down)));faceWall(250);say('Tap where the poster should go, then slide until the metres look right.')};
-$('arre').onclick=()=>redo(AIM);
+const redo=()=>{cal=false;$('arcal').textContent='Match A4';held=STAND;setStep('top');say(TOP)};
+const fix=h=>{const d=aimed(h);if(!d)return say(step==='top'?'Tilt your phone further up, to where the wall meets the ceiling.':'Tilt your phone further down, to where the wall meets the floor.');held=h;faceWall(d)};
+$('arset1').onclick=()=>fix(STAND);$('arset2').onclick=()=>fix(SIT);
+$('arskip').onclick=()=>{if(!tilt)return;if(step==='top'){setStep('aim');return say(AIM)}faceWall(250);say('Tap where the poster should go, then slide until the metres look right.')};
+$('arre').onclick=redo;
 /* the poster drawn flat on the wall, seen from where the phone is */
 const draw3=()=>{const[a,b]=cal?Z.A4:cm(),f=focal(),e=f/dist,W=stage.clientWidth/2,H=stage.clientHeight/2,c=[[1/e,0,0],[0,-1/e,0],[uv[0]*dist-a/2,uv[1]*dist+b/2,dist]].map(v=>applyT(A,v)),w=a*e,h=b*e,z=[[0,0],[w,0],[0,h],[w,h]].map(([x,y])=>c[0][2]*x+c[1][2]*y+c[2][2]),s=P.style;
  $('ard').value=dist;$('ardt').textContent=(dist/100).toFixed(1)+' m';P.classList.toggle('a4',cal);if(Math.min(...z)<dist*.15){s.visibility='hidden';return}
@@ -878,7 +878,7 @@ const draw3=()=>{const[a,b]=cal?Z.A4:cm(),f=focal(),e=f/dist,W=stage.clientWidth
 const watch=me=>{const F=follow(),c=document.createElement('canvas'),x=c.getContext('2d',{willReadFrequently:true});let was=-1,A0=null,set=false,blind=0;
  const next=()=>vid.requestVideoFrameCallback?vid.requestVideoFrameCallback(one):requestAnimationFrame(one);
  const one=()=>{if(me!==run||mode!=='cam')return;next();const vw=vid.videoWidth,vh=vid.videoHeight;if(!vw||!tilt||document.hidden||!vid.requestVideoFrameCallback&&vid.currentTime===was)return;was=vid.currentTime;
-  if(step==='aim'||step==='top'){if(step==='top'){const d=aimed();$('arset1').textContent=d?`Set ${(d/100).toFixed(1)} m`:'Set'}set=false;return}
+  if(step==='aim'||step==='top'){set=false;return}
   const S=toWall();if(step==='place'){A=S;const q=spot(stage.clientWidth/2,stage.clientHeight/2);if(q)uv=q;set=false;return draw()}
   const q=320/Math.max(vw,vh),w=Math.round(vw*q),h=Math.round(vh*q);if(c.width!==w||c.height!==h){c.width=w;c.height=h}x.drawImage(vid,0,0,w,h);const d=x.getImageData(0,0,w,h).data,g=new Float32Array(w*h);for(let i=0,j=0;i<g.length;i++,j+=4)g[i]=.3*d[j]+.59*d[j+1]+.11*d[j+2];
   const low=-.92*held/dist,f=.78*Math.max(w,h),M=F.step3(g,w,h,f,A0||S,S,[...uv,dist],low);A0=S;A=M?M.A:S;const mark=x=>{F.key3(A,f,[...uv,dist],-.92*held/dist,x);set=true;stale=false};
