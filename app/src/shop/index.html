@@ -604,9 +604,11 @@ const setLay=i=>{const keep=st.mine?full():[];st.mine=true;st.lay=i;sel=-1;$('sh
  const rest=[];for(const p of keep){const q=st.it.find(v=>!v.s&&!!v.l===wide(p.s))||st.it.find(v=>!v.s);if(q){q.s=p.s;q.d=p.d||0}else rest.push(p)}
  for(const p of rest){add(p.s,p.l,p.z,true);st.it[st.it.length-1].d=p.d||0}sel=-1;const e=st.it.filter(p=>!p.s).length;
  $('whint').textContent=rest.length?'You had more posters than this layout holds, so the extra ones are beside it.':e?'Tap a design to fill the next space, or tap a space first to choose where it goes.':'Everything fits. Drag anything you want to move.';hang()};
+/* picking another layout starts a fresh wall: posters, sizes, colour and style; uploaded pictures stay in the row */
+const fresh=i=>{const had=st.mine&&st.it.some(p=>p.s),was=st.mine&&i===st.lay;if(!was){st.it=[];st.wc='#bdeaff';st.tx=0;st.w=innerWidth<700?0:1}setLay(i);if(!was&&had)$('whint').textContent=`Fresh ${LAY[i][0]} wall. Tap a design to fill it, or press Undo to get your last wall back.`};
 $('lays').innerHTML=LAY.map(([n,L])=>{const[w,h]=L.length?ext(L):[90,60],R=L.length?L.map(q=>{const[c,d]=dim(q);return`<rect x="${q[2]}" y="${q[3]}" width="${c}" height="${d}" rx="1"/>`}).join(''):'<rect x="4" y="8" width="21" height="30" transform="rotate(-9 14 22)"/><rect x="34" y="16" width="30" height="42"/><rect x="70" y="2" width="21" height="30" transform="rotate(8 80 16)"/>';
  return`<button><svg viewBox="0 0 ${w} ${h}" aria-hidden="true">${R}</svg>${n}<small>${L.length?`${L.length} posters<br>Rs ${L.reduce((t,q)=>t+price(q[0],true),0)}`:'Any number<br>you like'}</small></button>`}).join('');
-[...$('lays').children].forEach((b,i)=>b.onclick=()=>setLay(i));
+[...$('lays').children].forEach((b,i)=>b.onclick=()=>fresh(i));
 let tgt=null;
 /* print-size copies live in the browser's own storage; the page itself works with small ones */
 const big={db:null,mem:{},open(){return this.db??=new Promise(ok=>{try{const q=indexedDB.open('pixie-prints',1);q.onupgradeneeded=()=>q.result.createObjectStore('p');q.onsuccess=()=>ok(q.result);q.onerror=()=>ok(null)}catch{ok(null)}})},
