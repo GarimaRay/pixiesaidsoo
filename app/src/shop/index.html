@@ -346,7 +346,7 @@ footer small{font-size:14px;color:#d9cdf0}
 #argo .btn input{position:absolute;width:1px;height:1px;opacity:0}#argo label.btn{position:relative}#argo .btn:focus-within{outline:4px solid var(--vio);outline-offset:4px}
 #arpan{flex:none;background:#fff;border-top:4px solid var(--ink);padding:10px clamp(12px,3vw,28px) calc(58px + env(safe-area-inset-bottom));display:grid;gap:10px;max-height:62%;overflow:auto}
 #arpan .row{gap:8px}#arpan .pill{padding:4px 15px;min-height:44px}
-@media(max-width:560px){#arsz{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-12px;padding-inline:12px}#arsz .pill{flex:none;padding:4px 11px}#arpan .row{gap:6px}#ardist{flex-wrap:nowrap}#ardist label{flex:none}#ardist .pill{flex:none;padding:4px 12px}}
+@media(max-width:560px){#arsz,#arss{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-12px;padding-inline:12px}#arsz .pill,#arss .pill{flex:none;padding:4px 11px}#arpan .row{gap:6px}#ardist{flex-wrap:nowrap}#ardist label{flex:none}#ardist .pill{flex:none;padding:4px 12px}}
 #arls{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:4px}#arls button{flex:none;width:44px;height:60px;border:3px solid var(--ink);border-radius:8px;padding:0;overflow:hidden;background:#fff;cursor:pointer}#arls img{display:block;width:100%;height:100%;object-fit:cover}#arls [aria-pressed=true]{box-shadow:0 0 0 3px var(--hot)}
 #ardist{display:flex;align-items:center;gap:10px;font-weight:600;font-size:16px;flex-wrap:wrap}#ardist input{flex:1 1 90px;min-height:36px;accent-color:#ff5ca8}
 #arfoot{display:flex;align-items:center;gap:12px;justify-content:space-between}#arpr{font-weight:600;line-height:1.25}#arfoot .btn{min-height:48px;padding:6px 18px;box-shadow:none;flex:none}
@@ -354,6 +354,9 @@ footer small{font-size:14px;color:#d9cdf0}
 #aridot{position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px;border:4px solid #fff;border-radius:50%;background:var(--hot);box-shadow:0 0 0 3px var(--ink);z-index:2;pointer-events:none}#aridot::before{content:'';position:absolute;left:-70px;right:-70px;top:8px;border-top:3px dashed #fff}
 #aram{position:absolute;left:12px;right:12px;bottom:14px;z-index:3;display:flex;gap:10px;justify-content:center;align-items:center}#aram .btn{min-height:50px;padding:6px 22px}#aram .pill,#arre{background:#fff;min-height:44px;padding:4px 14px}
 #arre{position:absolute;left:12px;bottom:12px;z-index:3}#ar.xr #aram,#ar.xr #arre{display:none}
+#armd .pill{flex:1;max-width:220px;min-height:40px}
+#arls.sets button{width:86px;font:600 13px/1.1 Fredoka,sans-serif;color:var(--ink);padding:4px 2px 3px;display:grid;justify-items:center;align-content:space-between}#arls.sets svg{height:32px;width:74px;fill:var(--vio)}
+#arp.set{background:none;box-shadow:none}#arp i{position:absolute;background:#fff center/cover no-repeat;box-shadow:0 1px 4px rgba(0,0,0,.35),0 5px 14px rgba(0,0,0,.25);pointer-events:none}#arp.a4 i{display:none}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style></head>
 <body>
@@ -454,8 +457,9 @@ footer small{font-size:14px;color:#d9cdf0}
 <div id="ar" hidden role="dialog" aria-modal="true" aria-label="See the poster on your wall">
 <div id="arst"><video id="arv" playsinline muted autoplay hidden></video><img id="arph" alt="" hidden><div id="arp" hidden></div><i id="aridot" hidden></i><div id="aram" hidden><button class="btn" id="arset1">Set</button><button class="pill" id="arskip">I can't see the floor</button></div><button class="pill" id="arre" hidden>Measure again</button><p id="arm" role="status"></p><button id="arx" aria-label="Close"><svg viewBox="0 0 14 14" fill="none" stroke="#1b1030" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12"/></svg></button>
 <div id="argo"><div><h2>Try it on your wall</h2><p id="arnote"></p><button class="btn" id="arreal" hidden>Stick it to my wall in AR</button><button class="btn" id="arcam">Open my camera</button><label class="btn w">Use a photo of my wall<input type="file" id="arfile" accept="image/*"></label></div></div></div>
-<div id="arpan"><div id="arls" role="group" aria-label="Poster to try"></div>
+<div id="arpan"><div class="row" id="armd" role="group" aria-label="What to try"><button class="pill">One poster</button><button class="pill">Whole layout</button></div><div id="arls" role="group" aria-label="Poster to try"></div>
 <div class="row" id="arsz" role="group" aria-label="Poster size"></div>
+<div class="row" id="arss" role="group" aria-label="Sizes in this layout" hidden></div>
 <div class="row own-size" id="arown" hidden><input id="arw" type="number" inputmode="decimal" step="any" placeholder="wide" aria-label="Width"><span>x</span><input id="arh" type="number" inputmode="decimal" step="any" placeholder="tall" aria-label="Height"><span id="arun"></span><button class="pill" id="arset">Set</button></div>
 <div id="ardist" hidden><label for="ard">Wall <span id="ardt"></span> away</label><input type="range" id="ard" min="50" max="900" step="5" value="150"><button class="pill" id="arcal">Match A4</button></div>
 <div id="arfoot"><span id="arpr" role="status"></span><button class="btn" id="aruse">Use this size</button></div></div></div>
@@ -517,7 +521,7 @@ const zd=z=>Z[z]||(/^\d+(\.\d+)?x\d+(\.\d+)?$/.test(z)?z.split('x').map(Number):
 /* price by paper area, through the shop's own prices: ready-made A4 80 and A3 120, own picture A4 100 and A3 140 */
 const price=(z,own)=>{const[a,b]=zd(z);return Math.round(((own?60:40)+40*a*b/623.7)/5)*5};
 const READY={A4:price('A4'),A3:price('A3')},mineIs=p=>p.s==='ask'||!!st.up[p.s];
-const cost=p=>price(p.z,mineIs(p))+(p.s==='ask'||(p.d&&st.up[p.s])?DESIGN:0),W=[['Small wall',110,105],['Medium',170,115],['Large',240,140]],WC=[['White','#fffdfa'],['Off-white','#f6f0e4'],['Cream','#fff2c9'],['Beige','#e6d5b8'],['Warm grey','#cfc6ba'],['Light grey','#d9dce0'],['Grey','#9da3aa'],['Charcoal','#3f444b'],['Black','#1d1b20'],['Brown','#8a624a'],['Terracotta','#c9745a'],['Peach','#ffcfae'],['Baby pink','#ffc4de'],['Dusty pink','#d9a3a5'],['Lavender','#d5c8f5'],['Plum','#3b1d6e'],['Baby blue','#bdeaff'],['Sky blue','#7fb8e0'],['Teal','#2f7f86'],['Navy','#22375f'],['Mint','#c9ecd8'],['Sage green','#a9b99a'],['Olive','#6f7547'],['Butter yellow','#ffe38a']],TX=['Plain','Brick','Wood','Tiles','Stripes'];
+const cost=p=>price(p.z,mineIs(p))+(p.s==='ask'||(p.d&&st.up[p.s])?DESIGN:0),W=[['Small wall',110,105],['Medium',170,115],['Large',240,140],['Extra large',330,205]],WC=[['White','#fffdfa'],['Off-white','#f6f0e4'],['Cream','#fff2c9'],['Beige','#e6d5b8'],['Warm grey','#cfc6ba'],['Light grey','#d9dce0'],['Grey','#9da3aa'],['Charcoal','#3f444b'],['Black','#1d1b20'],['Brown','#8a624a'],['Terracotta','#c9745a'],['Peach','#ffcfae'],['Baby pink','#ffc4de'],['Dusty pink','#d9a3a5'],['Lavender','#d5c8f5'],['Plum','#3b1d6e'],['Baby blue','#bdeaff'],['Sky blue','#7fb8e0'],['Teal','#2f7f86'],['Navy','#22375f'],['Mint','#c9ecd8'],['Sage green','#a9b99a'],['Olive','#6f7547'],['Butter yellow','#ffe38a']],TX=['Plain','Brick','Wood','Tiles','Stripes'];
 /* wall surface, drawn the same on the page and in the saved picture. k = pixels per cm */
 const shade=(c,f)=>'#'+[1,3,5].map(i=>Math.max(0,Math.min(255,parseInt(c.slice(i,i+2),16)*(1+f)+(f>0?22*f*4:0)|0)).toString(16).padStart(2,'0')).join('');
 const dark=c=>[1,3,5].reduce((t,i,n)=>t+parseInt(c.slice(i,i+2),16)*[.3,.59,.11][n],0)<120;
@@ -744,12 +748,20 @@ let q=null,items=[],cam=null,mode='',at=[.5,.45],dist=150,rot=0,cal=false,xr=nul
 const ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1;
 const quick=ios&&(/CriOS\/|EdgiOS\/|FxiOS\/|DuckDuckGo\//.test(navigator.userAgent)||!!document.createElement('a').relList?.supports?.('ar'));
 let xrOK=false;navigator.xr?.isSessionSupported?.('immersive-ar').then(v=>xrOK=v,()=>{});
-const cm=()=>box(q);
+/* a set is a whole layout: its posters keep their places and all step up or down one paper size together */
+const RANK=['A5','A4','A3','A2'],sized=(z,k)=>k?RANK[RANK.indexOf(z)+k]:z,can=(o,k)=>!k||o.base.every(p=>RANK.includes(p.z)&&sized(p.z,k));
+const parts=o=>{const k=Math.SQRT2**o.step,L=o.base.map(p=>({...p,z:sized(p.z,o.step),x:p.x*k,y:p.y*k})),b=L.map(p=>box(p)),x=Math.min(...L.map((p,i)=>p.x-b[i][0]/2)),y=Math.min(...L.map((p,i)=>p.y-b[i][1]/2));
+ L.forEach((p,i)=>{[p.w,p.h]=b[i];p.x-=x;p.y-=y});L.size=[Math.max(...L.map(p=>p.x+p.w/2)),Math.max(...L.map(p=>p.y+p.h/2))].map(v=>+v.toFixed(1));return L};
+const cm=()=>q.set?parts(q).size:box(q);
 /* pixels per cm on screen: a phone's main camera sees a wall D away as about 1.28 D along its long side */
 const ppc=()=>{const e=mode==='photo'?pic:vid,w=e.videoWidth||e.naturalWidth||3,h=e.videoHeight||e.naturalHeight||4,k=Math.max(stage.clientWidth/w,stage.clientHeight/h);return .78*Math.max(w,h)*k/dist};
 const draw=()=>{if(mode==='cam'&&A)return draw3();P.style.transformOrigin=P.style.visibility='';const[a,b]=cal?Z.A4:cm(),k=ppc();P.style.width=a*k+'px';P.style.height=b*k+'px';P.style.left=at[0]*100+'%';P.style.top=at[1]*100+'%';P.style.transform=`translate(-50%,-50%) rotate(${rot}rad)`;P.classList.toggle('a4',cal);
  $('ard').value=dist;$('ardt').textContent=(dist/100).toFixed(1)+' m'};
-const show=()=>{P.style.backgroundImage=`url("${src(q)}")`;[...$('arls').children].forEach((b,i)=>b.setAttribute('aria-pressed',items[i]===q));
+const showSet=()=>{const L=parts(q),[a,b]=L.size;P.style.backgroundImage='none';P.innerHTML=L.map(p=>`<i style="left:${(p.x-p.w/2)/a*100}%;top:${(p.y-p.h/2)/b*100}%;width:${p.w/a*100}%;height:${p.h/b*100}%"></i>`).join('');L.forEach((p,i)=>P.children[i].style.backgroundImage=`url("${src(p)}")`);
+ $('arss').innerHTML=[-2,-1,0,1,2].filter(k=>can(q,k)).map(k=>`<button class="pill" data-k="${k}" aria-pressed="${k===q.step}">${[...new Set(q.base.map(p=>sized(p.z,k)))].sort((a,b)=>RANK.indexOf(a)-RANK.indexOf(b)).map(zn).join(' + ')}</button>`).join('')+(q.base.some(p=>p.shop)?'<button class="pill" data-k="mix">Other designs</button>':'');
+ for(const c of $('arss').children)c.onclick=()=>{if(c.dataset.k==='mix')deal(q);else q.step=+c.dataset.k;show()};
+ $('arpr').innerHTML=`<b></b><br>${L.length} poster${L.length>1?'s':''}, ${Math.round(a)} x ${Math.round(b)} cm`;$('arpr').firstChild.textContent=`${q.name}, Rs ${L.reduce((t,p)=>t+cost(p),0)}`;$('aruse').textContent='Use this layout'};
+const show=()=>{[...$('arls').children].forEach((b,i)=>b.setAttribute('aria-pressed',items[i]===q));press('armd',q.set?1:0);P.classList.toggle('set',!!q.set);$('arsz').hidden=!!q.set;$('arss').hidden=!q.set;if(q.set){$('arown').hidden=true;showSet();draw();if(xr)tex();return}P.innerHTML='';P.style.backgroundImage=`url("${src(q)}")`;
  const own=!Z[q.z];[...$('arsz').children].forEach((b,i,A)=>b.setAttribute('aria-pressed',i<A.length-2?Object.keys(Z)[i]===q.z:i===A.length-2&&own));
  const[a,b]=cm();$('arpr').innerHTML=`<b></b><br>${a} x ${b} cm`;$('arpr').firstChild.textContent=`${Z[q.z]?q.z:'Own size'}, Rs ${cost(q)}`;
  $('aruse').textContent=q.i>=0?'Use this size':'Add to my wall';draw();if(xr)tex()};
@@ -888,7 +900,9 @@ stage.onpointerup=stage.onpointercancel=e=>{if(F.delete(e.pointerId))begin()}}
 addEventListener('resize',()=>{if(mode)draw()});
 
 /* the poster picture, cropped the way it will be printed */
-const print=async()=>{const m=new Image;m.src=src(q);await m.decode();const[a,b]=cm(),k=1024/Math.max(a,b),c=document.createElement('canvas');c.width=Math.round(a*k);c.height=Math.round(b*k);const x=c.getContext('2d'),r=Math.max(c.width/(m.naturalWidth||420),c.height/(m.naturalHeight||594)),w=(m.naturalWidth||420)*r,h=(m.naturalHeight||594)*r;x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(m,(c.width-w)/2,(c.height-h)/2,w,h);return c};
+const print=async()=>{if(q.set){const L=parts(q),[a,b]=L.size,k=2048/Math.max(a,b),c=document.createElement('canvas');c.width=Math.round(a*k);c.height=Math.round(b*k);const x=c.getContext('2d');
+  await Promise.all(L.map(async p=>{const m=new Image;m.src=src(p);await m.decode();const W=m.naturalWidth||420,H=m.naturalHeight||594,w=p.w*k,h=p.h*k,r=Math.max(w/W,h/H);x.drawImage(m,(W-w/r)/2,(H-h/r)/2,w/r,h/r,(p.x-p.w/2)*k,(p.y-p.h/2)*k,w,h)}));return c}
+ const m=new Image;m.src=src(q);await m.decode();const[a,b]=cm(),k=1024/Math.max(a,b),c=document.createElement('canvas');c.width=Math.round(a*k);c.height=Math.round(b*k);const x=c.getContext('2d'),r=Math.max(c.width/(m.naturalWidth||420),c.height/(m.naturalHeight||594)),w=(m.naturalWidth||420)*r,h=(m.naturalHeight||594)*r;x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(m,(c.width-w)/2,(c.height-h)/2,w,h);return c};
 
 /* iPhone: a small USDZ file made on the phone. A USDZ is a zip with no compression and every file starting on a 64-byte step */
 const crcT=Array.from({length:256},(_,n)=>{for(let k=0;k<8;k++)n=n&1?0xedb88320^n>>>1:n>>>1;return n>>>0}),crc=b=>{let c=~0;for(const v of b)c=crcT[(c^v)&255]^c>>>8;return~c>>>0};
@@ -898,7 +912,11 @@ const zip=files=>{const out=[],dir=[];let o=0;const put=b=>{out.push(b);o+=b.len
   const ex=new Uint8Array(pad);if(pad){const v=new DataView(ex.buffer);v.setUint16(0,0x1986,true);v.setUint16(2,pad-4,true)}
   dir.push(head(true),name);put(head(false));put(name);put(ex);put(b)}
  const at=o;for(const b of dir)put(b);const e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,o-at,true);e.setUint32(16,at,true);put(new Uint8Array(e.buffer));return new Blob(out,{type:'model/vnd.usdz+zip'})};
-const usdz=async()=>{const c=await print(),jpg=new Uint8Array(await(await blobOf(c,.9)).arrayBuffer()),[a,b]=cm(),w=a/200,h=b/100,d=.003;
+const usdz=async()=>{let c=await print();const[a,b]=cm(),L=q.set?parts(q):[{x:a/2,y:b/2,w:a,h:b}],d=.003,n=v=>+v.toFixed(5);if(q.set){const o=document.createElement('canvas');o.width=c.width;o.height=c.height;const x=o.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,o.width,o.height);x.drawImage(c,0,0);c=o}
+ const jpg=new Uint8Array(await(await blobOf(c,.9)).arrayBuffer()),w=a/200,h=b/100;
+ const F=[],UV=[],V=[],I=[];L.forEach((p,i)=>{const l=n((p.x-p.w/2-a/2)/100),r=n((p.x+p.w/2-a/2)/100),t=n((b-p.y+p.h/2)/100),u=n((b-p.y-p.h/2)/100),e=8*i;F.push(`(${l}, ${u}, ${d}), (${r}, ${u}, ${d}), (${r}, ${t}, ${d}), (${l}, ${t}, ${d})`);
+  const U=[(p.x-p.w/2)/a,(p.x+p.w/2)/a,1-(p.y+p.h/2)/b,1-(p.y-p.h/2)/b].map(n);UV.push(`(${U[0]}, ${U[2]}), (${U[1]}, ${U[2]}), (${U[1]}, ${U[3]}), (${U[0]}, ${U[3]})`);
+  for(const z of[0,d])V.push(`(${l}, ${u}, ${z}), (${r}, ${u}, ${z}), (${r}, ${t}, ${z}), (${l}, ${t}, ${z})`);I.push([1,0,3,2,0,1,5,4,1,2,6,5,2,3,7,6,3,0,4,7].map(v=>v+e).join(', '))});const N=L.length,many=(k,v)=>Array(k).fill(v).join(', ');
  const usd=`#usda 1.0
 (
     defaultPrim = "Poster"
@@ -915,13 +933,13 @@ def Xform "Poster" (
     )
     {
         float3[] extent = [(${-w}, 0, ${d}), (${w}, ${h}, ${d})]
-        int[] faceVertexCounts = [4]
-        int[] faceVertexIndices = [0, 1, 2, 3]
-        normal3f[] normals = [(0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1)] (
+        int[] faceVertexCounts = [${many(N,4)}]
+        int[] faceVertexIndices = [${Array.from({length:4*N},(_,i)=>i).join(', ')}]
+        normal3f[] normals = [${many(4*N,'(0, 0, 1)')}] (
             interpolation = "vertex"
         )
-        point3f[] points = [(${-w}, 0, ${d}), (${w}, 0, ${d}), (${w}, ${h}, ${d}), (${-w}, ${h}, ${d})]
-        texCoord2f[] primvars:st = [(0, 0), (1, 0), (1, 1), (0, 1)] (
+        point3f[] points = [${F.join(', ')}]
+        texCoord2f[] primvars:st = [${UV.join(', ')}] (
             interpolation = "vertex"
         )
         rel material:binding = </Poster/Print>
@@ -933,9 +951,9 @@ def Xform "Poster" (
     )
     {
         float3[] extent = [(${-w}, 0, 0), (${w}, ${h}, ${d})]
-        int[] faceVertexCounts = [4, 4, 4, 4, 4]
-        int[] faceVertexIndices = [1, 0, 3, 2, 0, 1, 5, 4, 1, 2, 6, 5, 2, 3, 7, 6, 3, 0, 4, 7]
-        point3f[] points = [(${-w}, 0, 0), (${w}, 0, 0), (${w}, ${h}, 0), (${-w}, ${h}, 0), (${-w}, 0, ${d}), (${w}, 0, ${d}), (${w}, ${h}, ${d}), (${-w}, ${h}, ${d})]
+        int[] faceVertexCounts = [${many(5*N,4)}]
+        int[] faceVertexIndices = [${I.join(', ')}]
+        point3f[] points = [${V.join(', ')}]
         rel material:binding = </Poster/White>
         uniform token subdivisionScheme = "none"
     }
@@ -993,7 +1011,7 @@ let gl=null,pr=null,loc=null,T=null,put=null,hitM=null;
 const tex=async()=>{const s=xr,c=await print();if(!xr||xr!==s)return;T??=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,T);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,c);for(const[k,v]of[[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,k,v)};
 const setup=()=>{gl=document.createElement('canvas').getContext('webgl',{xrCompatible:true,alpha:true,antialias:true});const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);return o};pr=gl.createProgram();
  gl.attachShader(pr,sh(gl.VERTEX_SHADER,'attribute vec2 p;uniform mat4 P,V,M;uniform vec3 s;varying vec2 u;void main(){u=p+.5;gl_Position=P*V*M*vec4(p*s.xy,s.z,1.);}'));
- gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,'precision mediump float;varying vec2 u;uniform sampler2D t;uniform float a,k;void main(){vec2 e=min(u,1.-u);float f=smoothstep(0.,.08,min(e.x,e.y));gl_FragColor=k>.5?vec4(0.,0.,0.,.3*f*a):vec4(texture2D(t,u).rgb*a,a);}'));
+ gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,'precision mediump float;varying vec2 u;uniform sampler2D t;uniform float a,k;void main(){vec2 e=min(u,1.-u);float f=smoothstep(0.,.08,min(e.x,e.y));gl_FragColor=k>.5?vec4(0.,0.,0.,.3*f*a):vec4(texture2D(t,u).rgb*texture2D(t,u).a,texture2D(t,u).a)*a;}'));
  gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))throw new Error('shader');gl.useProgram(pr);loc=Object.fromEntries(['P','V','M','s','a','k'].map(n=>[n,gl.getUniformLocation(pr,n)]));gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-.5,-.5,.5,-.5,-.5,.5,.5,.5]),gl.STATIC_DRAW);const i=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,2,gl.FLOAT,false,0,0);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA)};
 /* a hit's Y axis points out of the surface. Only near-upright surfaces count as a wall */
 const wallAt=m=>{const n=[m[4],m[5],m[6]];if(Math.abs(n[1])>.35)return null;const l=Math.hypot(n[0],n[2]),x=n[0]/l,z=n[2]/l;return new Float32Array([z,0,-x,0, 0,1,0,0, x,0,z,0, m[12],m[13],m[14],1])};
@@ -1008,19 +1026,32 @@ const openXR=async()=>{const me=++run;let s;$('arreal').disabled=true;try{s=awai
    if(!seen&&!slow&&performance.now()-t0>12000){slow=true;say('A plain wall is hard for the phone to see. Point at a corner, a switch or a picture, or close this and use your camera.')}
    const layer=s.renderState.baseLayer,M=put||hitM;gl.bindFramebuffer(gl.FRAMEBUFFER,layer.framebuffer);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);if(!M)return;
    const[a,b]=cm(),A=put?1:.75;for(const v of view.views){const r=layer.getViewport(v);gl.viewport(r.x,r.y,r.width,r.height);gl.uniformMatrix4fv(loc.P,false,v.projectionMatrix);gl.uniformMatrix4fv(loc.V,false,v.transform.inverse.matrix);gl.uniformMatrix4fv(loc.M,false,M);gl.uniform1f(loc.a,A);
-    gl.uniform1f(loc.k,1);gl.uniform3f(loc.s,a/100+.05,b/100+.05,.001);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);gl.uniform1f(loc.k,0);gl.uniform3f(loc.s,a/100,b/100,.004);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}};
+    if(!q.set){gl.uniform1f(loc.k,1);gl.uniform3f(loc.s,a/100+.05,b/100+.05,.001);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}gl.uniform1f(loc.k,0);gl.uniform3f(loc.s,a/100,b/100,.004);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}};
   s.requestAnimationFrame(frame)}catch{await s.end().catch(()=>{});say('AR did not start on this phone. Use your camera or a photo instead.')}};
 $('arpan').addEventListener('beforexrselect',e=>e.preventDefault());$('arx').addEventListener('beforexrselect',e=>e.preventDefault());
 $('arreal').onclick=()=>quick?openQuick():openXR();
 
+/* one poster, or a whole layout */
+let ones=[],sets=[],pickOne=null,pickSet=null;
+const deal=(o,from)=>{const used=new Set(o.base.filter(p=>!p.shop).map(p=>p.s)),L=G.map(g=>g[0]).filter(k=>!used.has(k));if(from===undefined)L.sort(()=>Math.random()-.5);else L.push(...L.splice(0,from%L.length));let i=0;for(const p of o.base)if(p.shop)p.s=L[i++%L.length]};
+const list=set=>{items=set?sets:ones;q=set?pickSet:pickOne;$('arown').hidden=true;$('arls').classList.toggle('sets',set);$('arls').setAttribute('aria-label',set?'Layout to try':'Poster to try');
+ $('arls').innerHTML=set?items.map(o=>{const L=parts(o),[a,b]=L.size;return`<button><svg viewBox="0 0 ${a} ${b}" aria-hidden="true">${L.map(p=>`<rect x="${p.x-p.w/2}" y="${p.y-p.h/2}" width="${p.w}" height="${p.h}"/>`).join('')}</svg>${o.name}</button>`}).join(''):items.map(p=>`<button aria-label="Try ${nm(p)}"><img src="${src(p)}" alt="" loading="lazy"></button>`).join('');
+ [...$('arls').children].forEach((b,i)=>b.onclick=()=>{q=items[i];if(set)pickSet=q;else pickOne=q;$('arown').hidden=true;show()});$('arls').scrollLeft=0};
+[...$('armd').children].forEach((b,i)=>b.onclick=()=>{list(!!i);show()});
+/* put the set on the Customize wall, on the smallest wall that holds it */
+const hangSet=o=>{const L=parts(o),[a,b]=L.size,had=!o.mine&&full().length&&st.mine;own();let k=o.mine?st.w:innerWidth<700?0:1;while(k<W.length-1&&(a>W[k][1]-2||b>W[k][2]*.95-2))k++;st.w=k;st.lay=o.lay;sel=-1;$('shot').innerHTML='';
+ const X=(W[k][1]-a)/2,Y=(W[k][2]*.95-b)/2;if(!o.mine||o.step)st.it=L.map(p=>({s:p.s,z:p.z,l:p.l,d:p.d,x:X+p.x,y:Y+p.y}));$('whint').textContent=`${o.mine?'Your wall is ready':o.name+' is on your wall'}: ${L.length} poster${L.length>1?'s':''}, Rs ${L.reduce((t,p)=>t+cost(p),0)}. Tap a poster to change it, or press Order.${had?' Undo brings your last wall back.':''}`;hang()};
 $('aropen').onclick=()=>{back=document.activeElement;const seen=new Set;items=[];
  if(st.mine)st.it.forEach((p,i)=>{if(p.s&&p.s!=='ask'){items.push({s:p.s,z:p.z,l:p.l,d:p.d,i});seen.add(p.s)}});const first=items.find(p=>p.i===sel)||items[0];
  for(const s of[...Object.keys(st.up).filter(k=>k[0]==='u').reverse(),...G.map(g=>g[0])])if(!seen.has(s))items.push({s,z:'A4',l:wide(s)?1:0,d:0,i:-1});
- q=first||items[0];$('arls').innerHTML=items.map(p=>`<button aria-label="Try ${nm(p)}"><img src="${src(p)}" alt="" loading="lazy"></button>`).join('');[...$('arls').children].forEach((b,i)=>b.onclick=()=>{q=items[i];$('arown').hidden=true;show()});
+ ones=items;const mine=st.mine?full():[];
+ sets=LAY.flatMap(([name,L],i)=>{if(!i)return mine.length?[{set:true,name:'My wall',lay:st.lay,mine:true,step:0,base:mine.map(p=>({s:p.s,z:p.z,l:p.l,d:p.d||0,x:p.x,y:p.y}))}]:[];const o={set:true,name,lay:i,step:0,base:L.map(v=>{const[c,d]=dim(v);return{s:'',z:v[0],l:v[1],d:0,x:v[2]+c/2,y:v[3]+d/2}})};
+  for(const p of mine){const v=o.base.find(v=>!v.s&&!!v.l===wide(p.s))||o.base.find(v=>!v.s);if(v){v.s=p.s;v.d=p.d||0}}for(const v of o.base)v.shop=!v.s;deal(o,i*5);return[o]});
+ pickOne=first||ones[0];pickSet=mine.length?sets[0]:sets.find(o=>o.lay===st.lay)||sets[0];list(mine.length>1&&sel<0);
  $('arown').hidden=true;ar.hidden=false;$('site').inert=true;B.style.overflow='hidden';menu();show();$('arls').scrollLeft=Math.max(0,items.indexOf(q)*52-80);$('arx').focus()};
 const shut=()=>{run++;ar.hidden=true;xr?.end().catch(()=>{});mode='';stopCam();pic.removeAttribute('src');$('site').inert=false;B.style.overflow='';back?.focus?.({preventScroll:true})};
 $('arx').onclick=()=>mode?menu():xr?xr.end():shut();
-$('aruse').onclick=()=>{const p=q;shut();if(!(p.i>=0&&st.it[p.i]?.s===p.s)){sel=-1;add(p.s,p.l,p.z);p.i=st.it.findLastIndex?st.it.findLastIndex(v=>v.s===p.s):st.it.map(v=>v.s).lastIndexOf(p.s)}const v=st.it[p.i];if(v.z!==p.z||v.l!==p.l){sel=p.i;resize(p.z,p.l)}else $('whint').textContent=`Your poster is on the wall, ${zn(p.z)}.`};
+$('aruse').onclick=()=>{const p=q;shut();if(p.set)return hangSet(p);if(!(p.i>=0&&st.it[p.i]?.s===p.s)){sel=-1;add(p.s,p.l,p.z);p.i=st.it.findLastIndex?st.it.findLastIndex(v=>v.s===p.s):st.it.map(v=>v.s).lastIndexOf(p.s)}const v=st.it[p.i];if(v.z!==p.z||v.l!==p.l){sel=p.i;resize(p.z,p.l)}else $('whint').textContent=`Your poster is on the wall, ${zn(p.z)}.`};
 ar.onkeydown=e=>{if(e.key==='Escape')$('arx').click();if(e.key==='Tab'){const f=[...ar.querySelectorAll('button,input')].filter(x=>x.offsetParent&&!x.disabled),a=f[0],b=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();b.focus()}else if(!e.shiftKey&&document.activeElement===b){e.preventDefault();a.focus()}}};
 window.pixieAR={usdz,wallAt}}
 
