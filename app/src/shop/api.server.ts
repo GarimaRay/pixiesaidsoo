@@ -15,7 +15,86 @@ const HOUR = 3_600_000;
 const SESSION_DAYS = 60;
 const MAX_PHOTO = 9 * 1024 * 1024;
 const MAX_POSTERS = 60;
-const AREAS = ["Kathmandu", "Lalitpur", "Bhaktapur"];
+// Every district in Nepal; keep in step with the order form in index.html
+const AREAS = [
+  "Kathmandu",
+  "Lalitpur",
+  "Bhaktapur",
+  "Achham",
+  "Arghakhanchi",
+  "Baglung",
+  "Baitadi",
+  "Bajhang",
+  "Bajura",
+  "Banke",
+  "Bara",
+  "Bardiya",
+  "Bhojpur",
+  "Chitwan",
+  "Dadeldhura",
+  "Dailekh",
+  "Dang",
+  "Darchula",
+  "Dhading",
+  "Dhankuta",
+  "Dhanusha",
+  "Dolakha",
+  "Dolpa",
+  "Doti",
+  "Gorkha",
+  "Gulmi",
+  "Humla",
+  "Ilam",
+  "Jajarkot",
+  "Jhapa",
+  "Jumla",
+  "Kailali",
+  "Kalikot",
+  "Kanchanpur",
+  "Kapilvastu",
+  "Kaski",
+  "Kavrepalanchok",
+  "Khotang",
+  "Lamjung",
+  "Mahottari",
+  "Makwanpur",
+  "Manang",
+  "Morang",
+  "Mugu",
+  "Mustang",
+  "Myagdi",
+  "Nawalpur",
+  "Nuwakot",
+  "Okhaldhunga",
+  "Palpa",
+  "Panchthar",
+  "Parasi",
+  "Parbat",
+  "Parsa",
+  "Pyuthan",
+  "Ramechhap",
+  "Rasuwa",
+  "Rautahat",
+  "Rolpa",
+  "Rukum East",
+  "Rukum West",
+  "Rupandehi",
+  "Salyan",
+  "Sankhuwasabha",
+  "Saptari",
+  "Sarlahi",
+  "Sindhuli",
+  "Sindhupalchok",
+  "Siraha",
+  "Solukhumbu",
+  "Sunsari",
+  "Surkhet",
+  "Syangja",
+  "Tanahun",
+  "Taplejung",
+  "Terhathum",
+  "Udayapur",
+];
 const STATUSES = ["new", "contacted", "printing", "delivered", "cancelled"];
 const LAYOUTS = [
   "Free style",
@@ -408,8 +487,8 @@ async function placeOrder(c: Ctx) {
   const name = str(b.name, 2, 60, "Type your name.");
   const ph = phone(b.phone);
   if (!AREAS.includes(String(b.area)))
-    throw new Problem("Choose your area. We only deliver inside Kathmandu Valley for now.");
-  const address = str(b.address, 3, 200, "Type your address or a landmark near you.");
+    throw new Problem("Choose your district.");
+  const address = str(b.address, 3, 200, "Type your full address: city, and street or landmark.");
   const note = str(b.note, 0, 1000, "Your note is too long.");
 
   const before = await c.db
