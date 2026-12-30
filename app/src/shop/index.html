@@ -780,7 +780,7 @@ $('arcam').onclick=async()=>{const me=++run;if(!navigator.mediaDevices?.getUserM
  say('Allow the camera and motion when your phone asks. Motion tells how far your wall is.');
  const ask=window.DeviceOrientationEvent?.requestPermission?.().catch(()=>0);addEventListener('deviceorientation',turn);
  try{await ask;const s=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080}}});if(me!==run||ar.hidden)return s.getTracks().forEach(t=>t.stop());
-  cam=s;vid.srcObject=s;vid.hidden=false;pic.hidden=true;mode='cam';await vid.play().catch(()=>{});for(let i=0;i<12&&!tilt&&me===run;i++)await new Promise(r=>setTimeout(r,80));if(me!==run)return;live(HOW);if(tilt){A=null;setStep('aim');say(AIM);watch(me)}else chase(me)}
+  cam=s;vid.srcObject=s;vid.hidden=false;pic.hidden=true;mode='cam';await vid.play().catch(()=>{});for(let i=0;i<12&&!tilt&&me===run;i++)await new Promise(r=>setTimeout(r,80));if(me!==run)return;live(HOW);if(tilt){A=null;redo(AIM);watch(me)}else chase(me)}
  catch(e){if(me===run)say(e.name==='NotAllowedError'?'The camera is blocked. Allow it for this site in your browser settings, or use a photo of your wall.':'The camera did not start. If you are inside Instagram, open the shop in Chrome or Safari, or use a photo of your wall.')}};
 $('arfile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const me=++run,u=URL.createObjectURL(f);try{pic.src=u;await pic.decode();if(me!==run||ar.hidden)return;stopCam();pic.hidden=false;mode='photo';live(HOWP)}catch{say('That photo could not be opened. Use a JPG or PNG picture.')}finally{URL.revokeObjectURL(u)}};
 $('ard').oninput=e=>{dist=+e.target.value;stale=true;draw()};
@@ -852,20 +852,25 @@ let tilt=null;const turn=e=>{if(e.beta===null||e.beta===undefined)return;const r
  m=[[A*C-a1*b1*c1,-B*a1,A*c1+C*a1*b1],[C*a1+A*b1*c1,A*B,a1*c1-A*C*b1],[-B*c1,b1,B*C]],o=(screen.orientation?.angle??window.orientation??0)*r,p=Math.cos(o),q=Math.sin(o);
  /* rows east, north, up; columns the picture's right, up and ahead */
  tilt=m.map(v=>[v[0]*p-v[1]*q,v[0]*q+v[1]*p,-v[2]])};
-const HOLD=140; /* cm: how high people hold a phone while aiming */
+/* cm. A room's height is a safer guess than how high the phone is held: people sit, stand or lie down */
+const ROOM=275,HOLD=140;let held=HOLD,down=0;
 let step='',wall=null,A=null,uv=[0,0],stale=true;
 const toWall=()=>{const[n,m]=wall;return[[m,-n,0],[0,0,1],[n,m,0]].map(q=>[0,1,2].map(j=>q[0]*tilt[0][j]+q[1]*tilt[1][j]+q[2]*tilt[2][j]))};
 const focal=()=>ppc()*dist;
 /* where a spot on the screen lands on the wall */
 const spot=(x,y)=>{const f=focal(),v=apply(A,[(x-stage.clientWidth/2)/f,(stage.clientHeight/2-y)/f,1]);return v[2]>.15?[v[0]/v[2],v[1]/v[2]]:null};
-/* distance to the foot of the wall from how far down the phone points */
-const aimed=()=>{if(!tilt)return 0;const d=-tilt[2][2],h=Math.hypot(tilt[0][2],tilt[1][2]);return d>.08&&h>.1?Math.max(50,Math.min(900,HOLD*h/d)):0};
-const setStep=t=>{step=t;$('aridot').hidden=t!=='aim';$('aram').hidden=t!=='aim';$('arre').hidden=t!=='on';P.hidden=t==='aim'||!mode;$('ardist').hidden=t==='aim'||!mode};
-const AIM='Tilt down and put the dot where your wall meets the floor, then press Set. If furniture hides that spot, guess it.',PLACE='Now point at your wall and tap where the poster should go.',WALK='Walk back and it gets smaller. Walk closer and it grows.';
+/* how steeply the phone points up (below 0: down) */
+const slope=()=>tilt?tilt[2][2]/Math.max(.05,Math.hypot(tilt[0][2],tilt[1][2])):0;
+/* distance from the angles to the floor line and the ceiling line. Either one alone still gives a rougher answer */
+const aimed=(up=slope())=>{const d=up>.05?down?ROOM/(up+down):(ROOM-HOLD)/up:0;return d?Math.max(50,Math.min(900,d)):0};
+const setStep=t=>{step=t;const aim=t==='aim'||t==='top';$('aridot').hidden=$('aram').hidden=!aim;$('arskip').textContent=t==='top'?'I can\'t see the ceiling':'I can\'t see the floor';if(aim)$('arset1').textContent=t==='aim'?'Set floor':'Set';$('arre').hidden=t!=='on';P.hidden=$('ardist').hidden=aim||!mode};
+const AIM='1 of 2: tilt down. Put the dot where your wall meets the floor, then press Set floor.',TOP='2 of 2: tilt up. Put the dot where the same wall meets the ceiling, then press Set.',PLACE='Now point at your wall and tap where the poster should go.',WALK='Walk back and it gets smaller. Walk closer and it grows.';
 const faceWall=d=>{const h=Math.hypot(tilt[0][2],tilt[1][2])||1;wall=[tilt[0][2]/h,tilt[1][2]/h];dist=d;A=toWall();setStep('place');say(PLACE)};
-$('arset1').onclick=()=>{const d=aimed();if(d)faceWall(d);else say('Tilt your phone further down, to where the wall meets the floor.')};
-$('arskip').onclick=()=>{if(tilt){faceWall(250);say('Tap where the poster should go, then slide until the metres look right.')}};
-$('arre').onclick=()=>{cal=false;$('arcal').textContent='Match A4';setStep('aim');say(AIM)};
+const top2=()=>{setStep('top');say(TOP)},redo=t=>{cal=false;$('arcal').textContent='Match A4';down=0;held=HOLD;setStep('aim');say(t)};
+$('arset1').onclick=()=>{const v=slope();if(step==='aim'){if(v>-.08)return say('Tilt your phone further down, to where the wall meets the floor.');down=-v;return top2()}
+ const d=aimed(v);if(!d)return say('Tilt your phone further up, to where the wall meets the ceiling.');if(down){held=d*down;if(held<35||held>215)return redo('That does not add up. Aim at the very bottom of the wall first, then at its very top.')}faceWall(d)};
+$('arskip').onclick=()=>{if(!tilt)return;if(step==='aim'){down=0;return top2()}if(down)return faceWall(Math.max(50,Math.min(900,HOLD/down)));faceWall(250);say('Tap where the poster should go, then slide until the metres look right.')};
+$('arre').onclick=()=>redo(AIM);
 /* the poster drawn flat on the wall, seen from where the phone is */
 const draw3=()=>{const[a,b]=cal?Z.A4:cm(),f=focal(),e=f/dist,W=stage.clientWidth/2,H=stage.clientHeight/2,c=[[1/e,0,0],[0,-1/e,0],[uv[0]*dist-a/2,uv[1]*dist+b/2,dist]].map(v=>applyT(A,v)),w=a*e,h=b*e,z=[[0,0],[w,0],[0,h],[w,h]].map(([x,y])=>c[0][2]*x+c[1][2]*y+c[2][2]),s=P.style;
  $('ard').value=dist;$('ardt').textContent=(dist/100).toFixed(1)+' m';P.classList.toggle('a4',cal);if(Math.min(...z)<dist*.15){s.visibility='hidden';return}
@@ -873,10 +878,10 @@ const draw3=()=>{const[a,b]=cal?Z.A4:cm(),f=focal(),e=f/dist,W=stage.clientWidth
 const watch=me=>{const F=follow(),c=document.createElement('canvas'),x=c.getContext('2d',{willReadFrequently:true});let was=-1,A0=null,set=false,blind=0;
  const next=()=>vid.requestVideoFrameCallback?vid.requestVideoFrameCallback(one):requestAnimationFrame(one);
  const one=()=>{if(me!==run||mode!=='cam')return;next();const vw=vid.videoWidth,vh=vid.videoHeight;if(!vw||!tilt||document.hidden||!vid.requestVideoFrameCallback&&vid.currentTime===was)return;was=vid.currentTime;
-  if(step==='aim'){const d=aimed();$('arset1').textContent=d?`Set ${(d/100).toFixed(1)} m`:'Set';set=false;return}
+  if(step==='aim'||step==='top'){if(step==='top'){const d=aimed();$('arset1').textContent=d?`Set ${(d/100).toFixed(1)} m`:'Set'}set=false;return}
   const S=toWall();if(step==='place'){A=S;const q=spot(stage.clientWidth/2,stage.clientHeight/2);if(q)uv=q;set=false;return draw()}
   const q=320/Math.max(vw,vh),w=Math.round(vw*q),h=Math.round(vh*q);if(c.width!==w||c.height!==h){c.width=w;c.height=h}x.drawImage(vid,0,0,w,h);const d=x.getImageData(0,0,w,h).data,g=new Float32Array(w*h);for(let i=0,j=0;i<g.length;i++,j+=4)g[i]=.3*d[j]+.59*d[j+1]+.11*d[j+2];
-  const low=-.92*HOLD/dist,f=.78*Math.max(w,h),M=F.step3(g,w,h,f,A0||S,S,[...uv,dist],low);A0=S;A=M?M.A:S;const mark=x=>{F.key3(A,f,[...uv,dist],-.92*HOLD/dist,x);set=true;stale=false};
+  const low=-.92*held/dist,f=.78*Math.max(w,h),M=F.step3(g,w,h,f,A0||S,S,[...uv,dist],low);A0=S;A=M?M.A:S;const mark=x=>{F.key3(A,f,[...uv,dist],-.92*held/dist,x);set=true;stale=false};
   if(!set||stale||fingers.size){mark(true);return draw()}
   if(M){uv=[M.now[0],M.now[1]];dist=Math.max(30,Math.min(1200,M.now[2]));if(M.key)mark();if(blind>40&&!cal)say(WALK);blind=0}
   else{if(++blind===41&&!cal)say(BLIND)}
@@ -893,7 +898,7 @@ const chase=me=>{const F=follow(),c=document.createElement('canvas'),x=c.getCont
 /* one finger moves the poster, two fingers set the distance */
 {const F=fingers;let g=null;const two=()=>{const[a,b]=[...F.values()];return Math.hypot(a[0]-b[0],a[1]-b[1])||1};
 const begin=()=>{const v=[...F.values()];const R=stage.getBoundingClientRect(),q=A&&v.length&&spot(v[0][0]-R.left,v[0][1]-R.top);stale=true;g=v.length>1?{s:two(),d:dist}:v.length?{x:v[0][0],y:v[0][1],at:[...at],off:q&&[uv[0]-q[0],uv[1]-q[1]]}:null};
-stage.onpointerdown=e=>{if(!mode||step==='aim'||e.target.closest('button,p'))return;const R=stage.getBoundingClientRect();if(step==='place'){const q=spot(e.clientX-R.left,e.clientY-R.top);if(!q)return say('Point your phone at the wall first.');uv=q;stale=true;setStep('on');say(WALK);return draw()}
+stage.onpointerdown=e=>{if(!mode||step==='aim'||step==='top'||e.target.closest('button,p'))return;const R=stage.getBoundingClientRect();if(step==='place'){const q=spot(e.clientX-R.left,e.clientY-R.top);if(!q)return say('Point your phone at the wall first.');uv=q;stale=true;setStep('on');say(WALK);return draw()}
  stage.setPointerCapture(e.pointerId);if(F.size<2){if(A){const b=P.getBoundingClientRect(),x=e.clientX,y=e.clientY;if(!F.size&&(P.style.visibility||b.right<R.left||b.left>R.right||b.bottom<R.top||b.top>R.bottom)){uv=spot(x-R.left,y-R.top)||uv;stale=true;draw()}}else if(!F.size&&(at[0]<0||at[0]>1||at[1]<0||at[1]>1)){const r=stage.getBoundingClientRect();at=[(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height];rot=0;draw()}F.set(e.pointerId,[e.clientX,e.clientY]);begin()}};
 stage.onpointermove=e=>{if(!F.has(e.pointerId))return;F.set(e.pointerId,[e.clientX,e.clientY]);if(g.s)dist=Math.max(50,Math.min(900,g.d*g.s/two()));else if(A){const R=stage.getBoundingClientRect(),q=g.off&&spot(e.clientX-R.left,e.clientY-R.top);if(q)uv=[q[0]+g.off[0],q[1]+g.off[1]]}else at=[g.at[0]+(e.clientX-g.x)/stage.clientWidth,g.at[1]+(e.clientY-g.y)/stage.clientHeight].map(v=>Math.max(0,Math.min(1,v)));draw()};
 stage.onpointerup=stage.onpointercancel=e=>{if(F.delete(e.pointerId))begin()}}
